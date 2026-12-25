@@ -27,9 +27,9 @@
 
 ## 📥 下载使用（推荐）
 
-前往本仓库的 **[Releases](../../releases)** 页面下载最新的 `MikuClicker.exe`，双击即可直接运行，无需安装 Python 环境。配置文件 `config.json` 会自动保存在 `.exe` 同级目录下。
+前往本仓库的 **[Releases](../../releases)** 页面下载最新的 `MikuClicker-win64.zip`，解压后双击文件夹内的 `MikuClicker.exe` 即可直接运行，无需安装 Python 环境。配置文件 `config.json` 会自动保存在 `MikuClicker.exe` 同级目录下。
 
-> 注：如果目标游戏以管理员身份运行，请点击软件顶栏的「提权」按钮或右键以管理员身份运行 `MikuClicker.exe`。
+> 注：采用绿色免解压目录版（`--onedir`）打包，启动更快，且可避免部分杀软拦截单文件自解压临时目录。如果目标游戏以管理员身份运行，请点击软件顶栏的「提权」按钮或右键以管理员身份运行 `MikuClicker.exe`。
 
 ## 🛠 从源码运行与打包
 
@@ -41,11 +41,11 @@ pip install -r requirements.txt
 python main.py
 ```
 
-打包为独立单文件 `.exe`：
+打包为绿色免解压目录版（避免 `--onefile` 触发 `%TEMP%` 临时目录拦截）：
 
 ```bash
 pip install pyinstaller
-python -m PyInstaller --noconfirm --onefile --windowed --name MikuClicker --icon "assets\chibi_miku_idle.ico" --add-data "assets;assets" main.py
+python -m PyInstaller --noconfirm --onedir --windowed --name MikuClicker --icon "assets\chibi_miku_idle.ico" --add-data "assets;assets" main.py
 ```
 
-也可直接双击仓库中的 `build_exe.bat` 自动完成打包，输出文件位于 `dist\MikuClicker.exe`。
+也可直接双击仓库中的 `build_exe.bat` 自动完成打包，输出文件位于 `dist\MikuClicker\MikuClicker.exe`。
